@@ -1,15 +1,9 @@
-/* Birthday intro and interactive four-photo-per-spread book.
-   Local photo selection only. No Firebase, Google login, API, or Socket.IO.
-*/
 (() => {
   const WORDS = ["HAPPY", "BIRTHDAY", "MY", "YANG"];
   const PINK = "#2f9bff";
   const MESSAGES = [
     "Happy Birthday, My baobei ♥",
-    "Every picture holds a little piece of us ♥",
-    "Thank you for making ordinary days beautiful ♥",
-    "Here is to many more memories together ♥",
-    "No matter the distance, you are close to my heart ♥"
+  
   ];
 
   const css = document.createElement("style");
@@ -69,15 +63,15 @@
       cell=26;rowGap=cell*.955;
       const rows=Math.ceil(h/rowGap)+1;
       streams=Array.from({length:Math.ceil(w/cell)},()=>{
-        // Distance between one drop of light and the next in this column.
+        
         const period=(18+Math.random()*10)*rowGap;
         return {
-          // Where this column starts reading the phrase.
+    
           start:Math.floor(Math.random()*14),
           period, travel:Math.random()*period*8, speed:.20+Math.random()*.09,
           length:(11+Math.random()*6)*rowGap,
           tones:Array.from({length:16},()=>Math.random()<.5?0:2),
-          // The light races down from the top when the rain starts.
+        
           front:performance.now()-started<2600?-Math.random()*rowGap*4:Infinity,
           race:(h+rowGap*5)/(800+Math.random()*1600)
         };
@@ -87,7 +81,7 @@
         x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,phase:Math.random()*6.28
       }));
     }
-    // Each letter is drawn once with its glow, then reused, which keeps motion smooth.
+  
     function makeGlyphs() {
       glyphs={};
       for(const char of "HAPYBIRTD") {
@@ -104,7 +98,7 @@
         });
       }
     }
-    // The letters never move. A light falls down each column and shows them.
+ 
     function drawMatrix(dt) {
       const phrase="HAPPYBIRTHDAY ";
       mctx.globalAlpha=1;
@@ -138,7 +132,7 @@
       });
       sctx.globalAlpha=1;sctx.shadowBlur=0;
     }
-    // A wide, rounded heart with a shallow notch and a pointed tip.
+  
     function drawHeart(c) {
       const width=Math.min(w*.164,h*.45)*(w<600?2.4:1), height=width*.735;
       const left=w/2-width/2, top=h*.48-height/2;
@@ -152,7 +146,7 @@
       c.bezierCurveTo(X(.35),Y(0),X(.43),Y(.03),X(.5),Y(.16));
       c.fill();
     }
-    // Small dots fly outward and swirl around the screen at each change.
+  
     function explode() {
       for(let i=0;i<600 && particles.length;i++){
         const from=particles[Math.floor(Math.random()*particles.length)];
@@ -161,7 +155,7 @@
           r:1.5+Math.random()*Math.random()*5,age:0,life:1400+Math.random()*1200});
       }
     }
-    // Turns a word into a grid of dot positions.
+
     function textPoints(text) {
       const off=document.createElement("canvas");
       off.width=w;off.height=h;
@@ -180,7 +174,7 @@
       dotRadius=step*.52;
       return points;
     }
-    // Dots scatter into bubbles of different sizes, then settle into the next shape.
+ 
     function showWord(text) {
       if(text===currentText)return;
       currentText=text;morph=0;
@@ -233,7 +227,7 @@
       if(finished)return;
       const dt=Math.min(50,Math.max(0,now-last));last=now;
       if(!paused) {
-        // The rain plays alone first, then the countdown begins.
+  
         const elapsed=now-started-2600;
         if(!finaleStarted) {
           drawMatrix(dt);
