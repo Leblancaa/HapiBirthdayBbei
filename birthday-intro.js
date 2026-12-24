@@ -77,9 +77,11 @@
         };
       });
       makeGlyphs();
-      stars = Array.from({length:Math.floor(w*h/6500)},()=>({
-        x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*1.5,phase:Math.random()*6.28
-      }));
+      stars = Array.from({length:Math.floor(w*h/1400)},()=>{
+        const near=Math.random()**3;
+        return {x:Math.random()*w,y:Math.random()*h,r:.3+near*1.4,speed:.008+near*.045,
+          phase:Math.random()*6.28,color:["#ffffff","#cfe4ff","#8ec5ff"][Math.floor(Math.random()*3)]};
+      });
     }
   
     function makeGlyphs() {
@@ -123,14 +125,16 @@
       });
       mctx.globalAlpha=1;
     }
-    function drawStars(now) {
+    function drawStars(now,dt) {
       sctx.clearRect(0,0,w,h);
       stars.forEach(star=>{
-        sctx.globalAlpha=.45+(Math.sin(now/700+star.phase)+1)*.27;
-        sctx.fillStyle="#fff";sctx.shadowColor="#9ec5ff";sctx.shadowBlur=8;
+        star.y-=star.speed*dt;
+        if(star.y<-2){star.y=h+2;star.x=Math.random()*w;}
+        sctx.globalAlpha=.55+Math.sin(now/900+star.phase)*.35;
+        sctx.fillStyle=star.color;
         sctx.beginPath();sctx.arc(star.x,star.y,star.r,0,Math.PI*2);sctx.fill();
       });
-      sctx.globalAlpha=1;sctx.shadowBlur=0;
+      sctx.globalAlpha=1;
     }
   
     function drawHeart(c) {
@@ -240,7 +244,7 @@
             if(elapsed>=19700) finishIntro();
           }
         }
-        if(galaxy.classList.contains("visible"))drawStars(now);
+        if(galaxy.classList.contains("visible"))drawStars(now,dt);
       }
       raf=requestAnimationFrame(animate);
     }

@@ -1,6 +1,6 @@
 
 ["gifs/crocodile.gif", "gifs/frog.gif", "gifs/wolf.gif", "gifs/closing.gif",
- "images/cover.png", "images/galaxy.jpg",
+ "images/cover.png", 
  "images/1.jpg", "images/2.jpg", "images/3.jpg", "images/4.jpg"
 ].forEach(src => { new Image().src = src; });
 

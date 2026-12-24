@@ -50,10 +50,11 @@ Blanca, always loving you. 💙`;
   css.textContent = `
     @font-face{font-family:"Dancing Script";src:url("dancing-script.woff2") format("woff2")}
     .fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:16px}
-    .fin .msg{position:relative;width:min(650px,92vw);min-height:160px;display:grid;place-items:center;padding:24px 48px;border-radius:20px;background:#fafafa;color:#a35033;text-align:center;font:26px/1.4 "Dancing Script",cursive;box-shadow:0 0 40px rgba(47,155,255,.45);visibility:hidden}
-    .fin .msg::after{content:"💕";position:absolute;top:18px;right:24px;font-size:26px}
+    .fin .msg{position:relative;width:min(560px,calc(100vw - var(--s) * 1.2 - 24px));min-height:150px;display:grid;place-items:center;padding:28px 36px;border-radius:24px;border:2px solid #8fd6ff;background:linear-gradient(145deg,rgba(18,48,105,.94),rgba(34,92,170,.9));color:#eaf6ff;text-align:center;text-shadow:0 0 8px rgba(143,214,255,.8);font:26px/1.4 "Dancing Script",cursive;box-shadow:0 0 14px #5fd8ff,0 0 40px rgba(47,155,255,.6),inset 0 0 24px rgba(143,214,255,.3);visibility:hidden}
+    .fin .msg::after{content:"💙";position:absolute;top:12px;right:18px;font-size:22px}
     .fin .card{position:relative;display:flex;border:0;padding:0;background:none;cursor:pointer;perspective:1600px;transform:translateX(25%);transition:transform 1.1s ease}
-    .fin .page{width:min(300px,45vw,44vh);aspect-ratio:3/4;border:3px solid #dceeff;border-radius:10px;overflow:hidden;background:white;box-shadow:0 0 30px #2f9bff}
+    .fin .page{width:min(300px,45vw,34vh);aspect-ratio:3/4;border:3px solid #8fe0ff;border-radius:10px;overflow:hidden;background:white;box-shadow:0 0 8px #bdeeff,0 0 22px #2fb6ff,0 0 48px #1463ff;animation:glow 2s ease-in-out infinite alternate}
+    @keyframes glow{to{box-shadow:0 0 12px #e0f7ff,0 0 34px #2fb6ff,0 0 70px #1463ff}}
     .fin .page img{width:100%;height:100%;object-fit:cover;display:block}
     .fin .slot-left,.fin .slot-right{visibility:hidden}
     .fin .leaf{position:absolute;left:0;top:0;width:50%;height:100%;transform-origin:right center;transform-style:preserve-3d}
@@ -61,22 +62,23 @@ Blanca, always loving you. 💙`;
     .fin .back{transform:rotateY(180deg)}
     .heart{position:relative;width:min(92vw,72vh);aspect-ratio:1.1}
     .heart img{position:absolute;width:17%;aspect-ratio:1;object-fit:cover;border:3px solid #e6f4ff;border-radius:14%;box-shadow:0 0 18px #2f9bff;translate:-50% -50%;animation:pop .6s ease both}
-    #birthdayExperience .galaxy{background:#0a1830 url("images/galaxy.jpg") center/cover}
+    #birthdayExperience .galaxy{background:radial-gradient(ellipse 90% 35% at 30% 30%,rgba(60,90,200,.28),transparent 70%),radial-gradient(ellipse 80% 40% at 75% 70%,rgba(40,120,210,.22),transparent 70%),linear-gradient(160deg,#01030a,#06122b 55%,#02050f)}
     .gifs{display:flex;align-items:flex-start;justify-content:center;gap:2vw;width:100%}
     .gifs img{width:min(30vw,52vh,360px);border-radius:24px;box-shadow:0 0 30px #2f9bff;animation:pop .8s ease both}
     .gifs img.middle{margin-top:min(16vw,20vh)}
     .fin .page img.closing{object-fit:contain;object-position:bottom;background:#fcfbfd}
     @media (max-height:600px){.fin{gap:10px;padding:8px}.fin .msg{min-height:0;padding:10px 44px}.fin .msg::after{top:8px;right:12px;font-size:18px}}
-    .fin .top{position:relative;--s:min(130px,20vw,20vh)}
-    .fin .buddy{position:absolute;width:var(--s);height:var(--s);pointer-events:none;opacity:0;transform:scale(.2);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+    .fin .top{position:relative;--s:min(130px,22vw,15vh);margin:calc(var(--s) * .5) 0}
+    .fin .buddy{position:absolute;z-index:2;width:var(--s);height:var(--s);pointer-events:none;opacity:0;transform:scale(.2);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
     .fin .top.on .buddy{opacity:1;transform:none}
     .fin .buddy img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #5fd8ff);animation:float 3s ease-in-out infinite alternate}
-    .fin .b1{left:calc(var(--s) * -.6);top:calc(var(--s) * -.85)}
-    .fin .b2{left:calc(var(--s) * -1.15);top:calc(var(--s) * .35);transition-delay:.15s}
-    .fin .b3{right:calc(var(--s) * -.6);top:calc(var(--s) * -.85);transition-delay:.3s}
-    .fin .b4{right:calc(var(--s) * -1.15);top:calc(var(--s) * .35);transition-delay:.45s}
+    .fin .b1,.fin .b2{left:calc(var(--s) * -.6)}
+    .fin .b3,.fin .b4{right:calc(var(--s) * -.6)}
+    .fin .b1,.fin .b3{top:calc(var(--s) * -.7)}
+    .fin .b2,.fin .b4{bottom:calc(var(--s) * -.7)}
+    .fin .b3{transition-delay:.3s}.fin .b2{transition-delay:.15s}.fin .b4{transition-delay:.45s}
+    @media (max-height:600px){.fin .top{--s:min(90px,17vh);margin:0;font-size:0}.fin .msg{width:min(520px,calc(100vw - var(--s) * 2 - 40px));font-size:21px}.fin .b1,.fin .b2{left:calc(var(--s) * -1)}.fin .b3,.fin .b4{right:calc(var(--s) * -1)}.fin .b1,.fin .b3{top:-12px}.fin .b2,.fin .b4{bottom:-12px}.fin .page{width:min(300px,45vw,30vh)}}
     .fin .b2 img{animation-delay:-.8s}.fin .b3 img{animation-delay:-1.6s}.fin .b4 img{animation-delay:-2.3s}
-    @media (max-width:950px) and (orientation:portrait){.fin .top{margin-top:var(--s)}.fin .b1{left:0;top:calc(var(--s) * -.95)}.fin .b2{left:23%;top:calc(var(--s) * -.95)}.fin .b4{right:23%;top:calc(var(--s) * -.95)}.fin .b3{right:0;top:calc(var(--s) * -.95)}}
     @keyframes float{from{translate:0 -7px}to{translate:0 9px}}
     .fin .envelope{position:relative;width:min(380px,82vw,80vh);aspect-ratio:1.5;border:0;border-radius:12px;cursor:pointer;perspective:900px;background:linear-gradient(32deg,#cfe8ff 49.5%,transparent 50%),linear-gradient(-32deg,#bcdcff 49.5%,transparent 50%),#e8f4ff;box-shadow:0 0 35px #2f9bff;animation:pop .8s ease both}
     .fin .flap{position:absolute;left:0;top:0;width:100%;height:58%;background:#a9d0ff;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease}
